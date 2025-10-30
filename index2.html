@@ -1,0 +1,395 @@
+<!--
+  Arquivo: index2.html
+  Descrição: Página de PROMOÇÕES da "Minha Loja Verde".
+  - Mantém o mesmo estilo visual (verde + amarelo).
+  - Tem carrinho próprio (não compartilha com o da página principal).
+  - Traz destaques chamativos e descontos.
+  - Código bem explicado para fácil edição.
+-->
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Promoções 💥 — Minha Loja Verde</title>
+
+  <!-- ======= ESTILO PRINCIPAL ======= -->
+  <style>
+    :root {
+      --verde-escuro: #0b5f2b;
+      --verde-medio: #13a54b;
+      --verde-claro: #bfffc5;
+      --amarelo: #ffd400;
+      --amarelo-escuro: #e6c200;
+      --fundo: linear-gradient(180deg, #082e18 0%, #0e4a26 100%);
+      --branco: #ffffff;
+      --sombra: rgba(3, 42, 18, 0.45);
+      --radius: 12px;
+      --trans: 0.25s ease;
+      --max-width-site: 1200px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Poppins', system-ui, sans-serif;
+      background: var(--fundo);
+      color: var(--branco);
+      line-height: 1.4;
+      padding-top: 84px;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* ===== Cabeçalho fixo ===== */
+    header {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 9999;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 14px 22px;
+      background: rgba(6, 39, 17, 0.78);
+      backdrop-filter: blur(6px);
+      box-shadow: 0 6px 18px var(--sombra);
+    }
+
+    .container {
+      width: 100%;
+      max-width: var(--max-width-site);
+      margin: 0 auto;
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 20px;
+    }
+
+    /* ===== Logo ===== */
+    .logo {
+      display: flex; align-items: center; gap: 12px;
+      color: var(--branco); text-decoration: none;
+    }
+
+    .logo img {
+      width: 56px; height: 56px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, var(--amarelo), var(--verde-medio));
+      padding: 6px; box-shadow: 0 6px 18px rgba(0,0,0,0.45);
+    }
+
+    .logo .title { font-size: 20px; font-weight: 700; }
+    .logo .subtitle { font-size: 12px; color: var(--verde-claro); }
+
+    /* ===== Botões do menu ===== */
+    nav.menu { display: flex; gap: 10px; }
+
+    .botao {
+      background: linear-gradient(180deg, var(--amarelo), var(--amarelo-escuro));
+      color: #0b2b18;
+      font-weight: 700;
+      padding: 10px 14px;
+      border-radius: 10px;
+      text-decoration: none;
+      box-shadow: 0 8px 22px rgba(0,0,0,0.35);
+      transition: transform var(--trans), box-shadow var(--trans);
+    }
+
+    .botao:hover { transform: translateY(-3px); box-shadow: 0 12px 30px rgba(0,0,0,0.5); }
+
+    /* ===== Seção principal ===== */
+    main {
+      max-width: var(--max-width-site);
+      margin: 0 auto;
+      padding: 20px;
+    }
+
+    /* ===== Título da página ===== */
+    .titulo-principal {
+      text-align: center;
+      font-size: 28px;
+      font-weight: 900;
+      margin-bottom: 20px;
+      color: var(--amarelo);
+      text-shadow: 0 3px 12px rgba(0,0,0,0.4);
+    }
+
+    /* ===== Grade de produtos ===== */
+    .grid-produtos {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+      gap: 20px;
+    }
+
+    /* ===== Cartões de produto ===== */
+    .card {
+      background: linear-gradient(180deg, rgba(255,255,255,0.04), rgba(255,255,255,0.02));
+      border: 1px solid rgba(255,255,255,0.06);
+      border-radius: var(--radius);
+      overflow: hidden;
+      display: flex; flex-direction: column;
+      box-shadow: 0 8px 28px rgba(2, 30, 14, 0.5);
+      transition: transform 0.3s, box-shadow 0.3s;
+    }
+
+    .card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 20px 40px rgba(2,30,14,0.6);
+    }
+
+    .thumb {
+      width: 100%; height: 180px; object-fit: cover;
+      background: linear-gradient(45deg, var(--amarelo), var(--verde-medio));
+    }
+
+    .conteudo {
+      padding: 14px; display: flex; flex-direction: column; gap: 10px;
+      flex: 1 0 auto;
+    }
+
+    .titulo-produto { font-size: 17px; font-weight: 800; }
+    .descricao { font-size: 13px; color: var(--verde-claro); flex: 1; }
+
+    .preco-original {
+      text-decoration: line-through;
+      color: rgba(255,255,255,0.6);
+      font-size: 13px;
+    }
+
+    .preco-promocional {
+      color: var(--amarelo);
+      font-size: 20px;
+      font-weight: 900;
+    }
+
+    .badge-desconto {
+      position: absolute;
+      margin: 12px;
+      background: var(--amarelo);
+      color: #073d1a;
+      font-weight: 800;
+      padding: 6px 10px;
+      border-radius: 8px;
+      font-size: 12px;
+      box-shadow: 0 6px 16px rgba(0,0,0,0.4);
+    }
+
+    .btn-add {
+      background: linear-gradient(180deg, var(--verde-medio), var(--verde-escuro));
+      color: var(--branco);
+      border: none; border-radius: 10px;
+      font-weight: 800;
+      padding: 10px;
+      cursor: pointer;
+      transition: transform var(--trans), box-shadow var(--trans);
+    }
+
+    .btn-add:hover { transform: translateY(-3px); box-shadow: 0 10px 26px rgba(0,0,0,0.4); }
+
+    /* ===== Carrinho ===== */
+    .carrinho {
+      margin-top: 30px;
+      background: rgba(255,255,255,0.04);
+      border-radius: 12px;
+      padding: 16px;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.35);
+    }
+
+    .lista-carrinho { list-style: none; display: grid; gap: 8px; padding: 0; margin: 0; }
+    .lista-carrinho li { display:flex; justify-content:space-between; align-items:center; background: rgba(0,0,0,0.1); padding:8px; border-radius:8px; }
+
+    .btn-remover {
+      background: transparent; border: 1px solid rgba(255,255,255,0.1);
+      color: var(--branco); padding:6px 8px; border-radius:8px; cursor:pointer;
+    }
+    .btn-remover:hover { background: rgba(255,255,255,0.05); }
+
+    .total { text-align: right; font-size: 18px; font-weight: 900; color: var(--amarelo); margin-top: 10px; }
+
+    .btn-whatsapp {
+      display: inline-block;
+      margin-top: 12px;
+      padding: 12px 16px;
+      border-radius: 10px;
+      font-weight: 900;
+      background: linear-gradient(180deg, #25d366, #1ebf5a);
+      color: #05210f;
+      text-decoration: none;
+      box-shadow: 0 10px 24px rgba(0,0,0,0.3);
+    }
+
+    /* ===== Carrinho fixo ===== */
+    .cart-fixo {
+      position: fixed; right: 20px; bottom: 20px;
+      display: flex; align-items: center; gap: 10px;
+      background: linear-gradient(180deg, var(--verde-medio), var(--verde-escuro));
+      color: var(--branco);
+      padding: 12px 16px;
+      border-radius: 14px;
+      box-shadow: 0 12px 30px rgba(0,0,0,0.5);
+      cursor: pointer;
+      transition: transform var(--trans);
+    }
+
+    .cart-fixo:hover { transform: translateY(-4px); }
+
+    .count {
+      background: var(--amarelo);
+      color: #05210f;
+      padding: 6px 8px;
+      border-radius: 8px;
+      font-weight: 800;
+      min-width: 28px;
+      text-align: center;
+    }
+
+    @media(max-width: 600px) {
+      header { padding: 10px; }
+      .titulo-principal { font-size: 22px; }
+      body { padding-top: 96px; }
+    }
+  </style>
+</head>
+
+<body>
+  <!-- ===== Cabeçalho fixo ===== -->
+  <header>
+    <div class="container">
+      <a href="minha_loja_verde_improved.html" class="logo">
+        <img src="img/logo.png" alt="Logo da loja" />
+        <div>
+          <div class="title">Minha Loja Verde</div>
+          <div class="subtitle">Ofertas e descontos sustentáveis</div>
+        </div>
+      </a>
+
+      <nav class="menu">
+        <a class="botao" href="index.html">🏠 Início</a>
+        <a class="botao" href="index3.html">👨‍💼 Atendentes</a>
+        <a class="botao" href="https://wa.me/5581994057324" target="_blank">💬 WhatsApp</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- ===== Botão do carrinho fixo ===== -->
+  <button class="cart-fixo" id="btnCartFixo">
+    🛍️ <strong>Carrinho</strong> <div class="count" id="cartCount">0</div>
+  </button>
+
+  <!-- ===== Conteúdo principal ===== -->
+  <main>
+    <h1 class="titulo-principal">💥 Promoções Especiais da Semana 💥</h1>
+
+    <!-- Grade de produtos -->
+    <section class="grid-produtos" id="produtos">
+      <!-- Produto em promoção -->
+      <article class="card" data-nome="Tinta Verde Eco Premium" data-preco="19.90">
+        <div class="badge-desconto">-30%</div>
+        <img class="thumb" src="img/promocao1.jpg" alt="Tinta Verde Eco Premium" />
+        <div class="conteudo">
+          <h3 class="titulo-produto">Tinta Verde Eco Premium</h3>
+          <p class="descricao">Alta cobertura e 100% ecológica — perfeita para interiores.</p>
+          <div>
+            <span class="preco-original">R$ 28,50</span><br/>
+            <span class="preco-promocional">R$ 19,90</span>
+          </div>
+          <button class="btn-add" onclick="adicionarCarrinho('Tinta Verde Eco Premium', 19.90)">Adicionar</button>
+        </div>
+      </article>
+
+      <article class="card" data-nome="Kit Jardinagem Verde Vida" data-preco="49.90">
+        <div class="badge-desconto">-25%</div>
+        <img class="thumb" src="img/promocao2.jpg" alt="Kit Jardinagem Verde Vida" />
+        <div class="conteudo">
+          <h3 class="titulo-produto">Kit Jardinagem Verde Vida</h3>
+          <p class="descricao">Conjunto completo com luvas, pá, tesoura e adubo natural.</p>
+          <div>
+            <span class="preco-original">R$ 66,00</span><br/>
+            <span class="preco-promocional">R$ 49,90</span>
+          </div>
+          <button class="btn-add" onclick="adicionarCarrinho('Kit Jardinagem Verde Vida', 49.90)">Adicionar</button>
+        </div>
+      </article>
+
+      <article class="card" data-nome="Sabão Natural de Coco" data-preco="7.50">
+        <div class="badge-desconto">-40%</div>
+        <img class="thumb" src="img/promocao3.jpg" alt="Sabão Natural de Coco" />
+        <div class="conteudo">
+          <h3 class="titulo-produto">Sabão Natural de Coco</h3>
+          <p class="descricao">Feito artesanalmente, limpa sem agredir o meio ambiente.</p>
+          <div>
+            <span class="preco-original">R$ 12,50</span><br/>
+            <span class="preco-promocional">R$ 7,50</span>
+          </div>
+          <button class="btn-add" onclick="adicionarCarrinho('Sabão Natural de Coco', 7.50)">Adicionar</button>
+        </div>
+      </article>
+    </section>
+
+    <!-- Carrinho de compras -->
+    <section class="carrinho" id="carrinhoSec">
+      <h2>🛒 Carrinho de Promoções</h2>
+      <ul class="lista-carrinho" id="listaCarrinho"></ul>
+      <div class="total" id="total">Total: R$ 0,00</div>
+      <a href="#" class="btn-whatsapp" onclick="enviarWhatsApp()">Finalizar via WhatsApp</a>
+    </section>
+  </main>
+
+  <!-- ===== Script JS ===== -->
+  <script>
+    let carrinho = [];
+
+    function atualizarContador() {
+      document.getElementById('cartCount').textContent = carrinho.length;
+    }
+
+    function adicionarCarrinho(nome, preco) {
+      carrinho.push({ nome, preco: Number(preco) });
+      atualizarCarrinho();
+      atualizarContador();
+    }
+
+    function removerItem(i) {
+      carrinho.splice(i, 1);
+      atualizarCarrinho();
+      atualizarContador();
+    }
+
+    function atualizarCarrinho() {
+      const lista = document.getElementById('listaCarrinho');
+      const totalEl = document.getElementById('total');
+      lista.innerHTML = '';
+      let total = 0;
+
+      carrinho.forEach((item, i) => {
+        total += item.preco;
+        const li = document.createElement('li');
+        li.innerHTML = `
+          <span>${item.nome}</span>
+          <div style="display:flex;gap:8px;align-items:center">
+            <strong>R$ ${item.preco.toFixed(2).replace('.', ',')}</strong>
+            <button class="btn-remover" onclick="removerItem(${i})">Remover</button>
+          </div>`;
+        lista.appendChild(li);
+      });
+
+      totalEl.textContent = 'Total: R$ ' + total.toFixed(2).replace('.', ',');
+    }
+
+    function enviarWhatsApp() {
+      if (carrinho.length === 0) return alert('Seu carrinho está vazio!');
+      let msg = '💥 *Pedido de Promoções*%0A';
+      carrinho.forEach(it => msg += `• ${it.nome} - R$ ${it.preco.toFixed(2).replace('.', ',')}%0A`);
+      const total = carrinho.reduce((s, it) => s + it.preco, 0);
+      msg += `%0A💰 *Total:* R$ ${total.toFixed(2).replace('.', ',')}%0AQuero aproveitar essas promoções!`;
+      window.open(`https://wa.me/5581994057324?text=${msg}`, '_blank');
+    }
+
+    // botão fixo leva até o carrinho na página
+    document.getElementById('btnCartFixo').addEventListener('click', ()=>{
+      const sec = document.getElementById('carrinhoSec');
+      sec.scrollIntoView({behavior:'smooth', block:'center'});
+      sec.style.boxShadow = '0 0 0 3px rgba(255,212,0,0.2)';
+      setTimeout(()=>sec.style.boxShadow='', 1000);
+    });
+
+    atualizarContador();
+  </script>
+</body>
+</html>

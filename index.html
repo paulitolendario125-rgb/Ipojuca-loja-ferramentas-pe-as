@@ -1,0 +1,368 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <!-- Meta essenciais / SEO / Open Graph -->
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Minha Loja Verde — Produtos sustentáveis e promoções</title>
+  <meta name="description" content="Minha Loja Verde — produtos sustentáveis, ofertas e atendimento via WhatsApp. Entregas rápidas e compromisso com o planeta.">
+  <meta name="keywords" content="loja verde, sustentável, eco, produtos, promoção, tintas">
+  <meta name="author" content="Minha Loja Verde">
+  <!-- Open Graph para redes sociais -->
+  <meta property="og:title" content="Minha Loja Verde — Produtos sustentáveis">
+  <meta property="og:description" content="Ofertas, novidades e atendimento via WhatsApp. Produtos com responsabilidade ambiental.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="img/og-image.png">
+  <meta property="og:url" content="https://minhalojaexemplo.com">
+  <link rel="icon" href="img/favicon.png" type="image/png">
+
+  <!-- JSON-LD (schema.org) para SEO rico -->
+  <script type="application/ld+json">
+  {
+    "@context":"https://schema.org",
+    "@type":"Store",
+    "name":"Minha Loja Verde",
+    "url":"https://minhalojaexemplo.com",
+    "description":"Produtos sustentáveis e promoções.",
+    "telephone":"+55 81 99405-7324"
+  }
+  </script>
+
+  <!-- Fonte e estilo geral -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;800&display=swap" rel="stylesheet">
+
+  <style>
+    :root{
+      --verde-escuro:#0b5f2b;
+      --verde-medio:#13a54b;
+      --verde-claro:#bfffc5;
+      --amarelo:#ffd400;
+      --amarelo-escuro:#e6c200;
+      --fundo:linear-gradient(180deg,#082e18 0%,#0e4a26 100%);
+      --branco:#ffffff;
+      --sombra:rgba(3,42,18,0.45);
+      --radius:14px;
+      --trans:300ms;
+      --max-width:1200px;
+    }
+
+    /* Preferências de sistema: se usuário tiver modo claro, ajusta */
+    @media (prefers-color-scheme: light){
+      :root{ --fundo:linear-gradient(180deg,#f7fff6 0%,#e8fff0 100%); --branco:#05210f; }
+      body{ color:var(--branco); }
+      .card{ background: linear-gradient(180deg, rgba(6,39,17,0.03), rgba(6,39,17,0.01)); }
+    }
+
+    /* Reset mínimo */
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      font-family:'Poppins',system-ui,-apple-system,'Segoe UI',Roboto,Arial;
+      background:var(--fundo);
+      color:var(--branco);
+      -webkit-font-smoothing:antialiased;
+      line-height:1.4;
+      padding-top:92px; /* espaço para header fixo */
+    }
+
+    /* HEADER */
+    header{
+      position:fixed; top:0; left:0; right:0; z-index:9999;
+      backdrop-filter: blur(6px);
+      background: rgba(6,39,17,0.78);
+      border-bottom:1px solid rgba(255,255,255,0.04);
+      box-shadow:0 6px 20px var(--sombra);
+    }
+
+    .container{ width:100%; max-width:var(--max-width); margin:0 auto; padding:12px 20px; display:flex; gap:16px; align-items:center; justify-content:space-between }
+    .logo{ display:flex; gap:12px; align-items:center; text-decoration:none; color:inherit }
+    .logo img{ width:56px; height:56px; border-radius:10px; padding:6px; background:linear-gradient(135deg,var(--amarelo),var(--verde-medio)); box-shadow:0 8px 22px rgba(0,0,0,0.35)}
+    .logo .title{ font-size:20px; font-weight:800 }
+    .logo .subtitle{ font-size:12px; color:var(--verde-claro); margin-top:2px }
+
+    nav.menu{ display:flex; gap:10px; align-items:center }
+    .botao{ display:inline-flex; gap:8px; align-items:center; padding:10px 14px; border-radius:10px; font-weight:800; text-decoration:none; cursor:pointer }
+    .botao.primary{ background:linear-gradient(180deg,var(--amarelo),var(--amarelo-escuro)); color:#05210f; box-shadow:0 10px 26px rgba(0,0,0,0.32) }
+    .botao.ghost{ background:transparent; color:var(--branco); border:1px solid rgba(255,255,255,0.04) }
+
+    /* Banner rotativo simples (CSS-only com keyframes) */
+    .hero{ width:100%; max-width:var(--max-width); margin:24px auto 8px; padding:18px; border-radius:16px; overflow:hidden; position:relative }
+    .hero .slides{ display:flex; width:300%; animation:slide 12s infinite; gap:12px }
+    .hero .slide{ flex:1 0 100%; min-height:120px; display:flex; align-items:center; justify-content:space-between; gap:12px; padding:18px; border-radius:12px; background:linear-gradient(90deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01)); }
+    @keyframes slide{ 0%{transform:translateX(0)} 33%{transform:translateX(-100%)} 66%{transform:translateX(-200%)} 100%{transform:translateX(0)} }
+
+    main{ width:100%; max-width:var(--max-width); margin:12px auto; padding:8px 20px 80px }
+
+    .filtros{ display:flex; gap:12px; align-items:center; margin-bottom:16px; flex-wrap:wrap }
+    .search{ flex:1 1 320px; display:flex; gap:8px; background:rgba(255,255,255,0.02); padding:8px; border-radius:10px }
+    .search input{ flex:1; padding:12px; border:none; outline:none; background:transparent; color:inherit }
+
+    .grid{ display:grid; grid-template-columns:repeat(auto-fill,minmax(240px,1fr)); gap:18px }
+
+    .card{ display:flex; flex-direction:column; border-radius:var(--radius); overflow:hidden; padding:0; background:linear-gradient(180deg, rgba(255,255,255,0.03), rgba(255,255,255,0.01)); border:1px solid rgba(255,255,255,0.03); box-shadow:0 10px 30px rgba(2,30,14,0.45); transition:transform var(--trans), box-shadow var(--trans); }
+    .card:focus-within, .card:hover{ transform:translateY(-8px); box-shadow:0 22px 44px rgba(2,30,14,0.6) }
+
+    .thumb{ width:100%; height:180px; object-fit:cover; display:block; background:linear-gradient(45deg,var(--amarelo),var(--verde-medio)) }
+    .conteudo{ padding:14px; display:flex; flex-direction:column; gap:8px; }
+    .titulo{ margin:0; font-size:16px; font-weight:800 }
+    .descricao{ margin:0; color:var(--verde-claro); font-size:13px }
+
+    .price-row{ display:flex; align-items:center; justify-content:space-between; gap:8px }
+    .price{ font-size:18px; font-weight:900; color:var(--amarelo) }
+    .price small{ font-size:12px; color:rgba(255,255,255,0.85) }
+
+    .btn-add{ background:linear-gradient(180deg,var(--verde-medio),var(--verde-escuro)); color:var(--branco); padding:10px 12px; border-radius:10px; border:none; font-weight:900; cursor:pointer }
+    .btn-add:focus{ outline:3px solid rgba(255,212,0,0.18) }
+
+    /* Cart fixo */
+    .cart-fixo{ position:fixed; right:20px; bottom:20px; z-index:9999; display:flex; gap:10px; align-items:center; padding:12px 16px; border-radius:14px; background:linear-gradient(180deg,var(--verde-medio),var(--verde-escuro)); cursor:pointer; box-shadow:0 12px 30px rgba(0,0,0,0.45) }
+    .cart-fixo .count{ background:var(--amarelo); color:#05210f; padding:6px 8px; border-radius:8px; font-weight:800; min-width:28px; text-align:center }
+
+    /* Carrinho interno */
+    .carrinho{ margin-top:18px; padding:16px; border-radius:12px; background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01)); border:1px solid rgba(255,255,255,0.03); box-shadow:0 8px 24px rgba(1,24,10,0.38) }
+    .lista-carrinho{ list-style:none; margin:0; padding:0; display:grid; gap:8px }
+    .lista-carrinho li{ display:flex; justify-content:space-between; align-items:center; padding:8px; border-radius:8px; background:rgba(0,0,0,0.04) }
+    .btn-remover{ background:transparent; border:1px solid rgba(255,255,255,0.06); color:var(--branco); padding:6px 8px; border-radius:8px; cursor:pointer }
+
+    .total{ text-align:right; font-size:18px; font-weight:900; color:var(--amarelo); margin-top:8px }
+    .btn-whatsapp{ display:inline-block; margin-top:12px; padding:12px 16px; border-radius:10px; text-decoration:none; font-weight:900; background:linear-gradient(180deg,#25d366,#1ebf5a); color:#05210f }
+
+    /* Footer */
+    footer{ width:100%; max-width:var(--max-width); margin:28px auto; padding:18px 20px; color:rgba(255,255,255,0.9); display:flex; gap:20px; align-items:flex-start; justify-content:space-between }
+    footer .col{ max-width:420px }
+    footer small{ color:rgba(255,255,255,0.7) }
+
+    /* Toast/alert */
+    .toast{ position:fixed; left:50%; transform:translateX(-50%); bottom:90px; z-index:12000; background:rgba(6,39,17,0.94); padding:12px 16px; border-radius:10px; box-shadow:0 12px 30px rgba(0,0,0,0.45); display:flex; gap:10px; align-items:center; color:var(--amarelo); font-weight:700; opacity:0; pointer-events:none; transition:opacity var(--trans) }
+    .toast.show{ opacity:1; pointer-events:auto }
+
+    /* Responsividade */
+    @media(max-width:880px){ .logo .title{ font-size:18px } .logo img{ width:48px; height:48px } }
+    @media(max-width:600px){ body{ padding-top:112px } .container{ padding:10px } .hero .slide{ flex-direction:column; text-align:left } footer{ flex-direction:column; gap:12px } }
+
+    /* Foco visível para acessibilidade */
+    :focus{ outline: none }
+    a:focus, button:focus, input:focus{ outline:3px solid rgba(255,212,0,0.16); outline-offset:2px }
+
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container">
+      <a href="#" class="logo" aria-label="Minha Loja Verde — página inicial">
+        <img src="img/logo.png" alt="Logo Minha Loja Verde">
+        <div>
+          <div class="title">Minha Loja Verde</div>
+          <div class="subtitle">Produtos com amor e sustentabilidade</div>
+        </div>
+      </a>
+
+      <nav class="menu" role="navigation" aria-label="Menu principal">
+        <a class="botao ghost" href="#produtos">Início</a>
+        <a class="botao ghost" href="index2.html">Promoções 💥</a>
+        <a class="botao ghost" href="index3.html">Atendentes 👨‍💼</a>
+        <a class="botao primary" href="https://wa.me/5581994057324" target="_blank" rel="noopener">WhatsApp</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Botão fixo do carrinho -->
+  <button class="cart-fixo" id="btnCartFixo" aria-label="Abrir carrinho" title="Abrir carrinho">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden>
+      <path d="M3 3h2l.4 2M7 13h10l3-8H6.4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path>
+      <circle cx="10" cy="20" r="1" fill="currentColor"></circle>
+      <circle cx="18" cy="20" r="1" fill="currentColor"></circle>
+    </svg>
+    <div style="font-weight:800">Carrinho</div>
+    <div class="count" id="cartCount" aria-live="polite">0</div>
+  </button>
+
+  <!-- TOAST -->
+  <div id="toast" class="toast" role="status" aria-live="polite">Item adicionado ao carrinho</div>
+
+  <main>
+    <div class="hero" aria-hidden="false">
+      <div class="slides" aria-hidden="true">
+        <div class="slide">
+          <div>
+            <h2 style="margin:0">Ofertas da Semana</h2>
+            <p style="margin:6px 0 0">Economize até 30% em produtos selecionados.</p>
+          </div>
+          <div>
+            <a class="botao primary" href="#produtos">Ver Ofertas</a>
+          </div>
+        </div>
+        <div class="slide">
+          <div>
+            <h2 style="margin:0">Novidades Sustentáveis</h2>
+            <p style="margin:6px 0 0">Chegaram novos acessórios eco-friendly.</p>
+          </div>
+          <div>
+            <a class="botao primary" href="#produtos">Conhecer</a>
+          </div>
+        </div>
+        <div class="slide">
+          <div>
+            <h2 style="margin:0">Atendimento Rápido</h2>
+            <p style="margin:6px 0 0">Peça pelo WhatsApp e confirme em minutos.</p>
+          </div>
+          <div>
+            <a class="botao primary" href="https://wa.me/5581994057324" target="_blank" rel="noopener">Fale conosco</a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <section class="filtros">
+      <div class="search" role="search">
+        <label for="searchInput" class="sr-only" style="position:absolute;left:-9999px">Buscar produtos</label>
+        <input id="searchInput" type="search" placeholder="Buscar produtos... (ex: tinta, pincel, eco)" aria-label="Buscar produtos">
+        <button class="botao primary" id="btnSearch" type="button">Buscar</button>
+      </div>
+      <div style="display:flex; gap:8px; align-items:center">
+        <button class="botao ghost" id="sortBtn">Ordenar por preço ↑</button>
+      </div>
+    </section>
+
+    <section id="produtos" class="grid" aria-live="polite">
+      <!-- Cards adicionados manualmente como exemplo. Em produção, gerar dinamicamente via JS/servidor -->
+
+      <article class="card" tabindex="0" data-nome="Pincel ecológico médio" data-preco="12.50">
+        <img class="thumb" src="img/pincel.jpg" alt="Pincel ecológico de cerdas naturais" />
+        <div class="conteudo">
+          <h3 class="titulo">Pincel ecológico médio</h3>
+          <p class="descricao">Cerdas naturais — acabamento suave, cabo feito de bambu.</p>
+          <div class="price-row">
+            <div class="price">R$ <small>12,50</small></div>
+            <button class="btn-add" data-nome="Pincel ecológico médio" data-preco="12.5">Adicionar</button>
+          </div>
+        </div>
+      </article>
+
+      <article class="card" tabindex="0" data-nome="Tinta rosa claro — cód. 5678256" data-preco="18.98">
+        <img class="thumb" src="img/fotexemplo.jpg" alt="Tinta rosa claro, código 5678256" />
+        <div class="conteudo">
+          <h3 class="titulo">Tinta rosa claro</h3>
+          <p class="descricao">Cód: 5678256 — Acabamento suave e cobertura ótima.</p>
+          <div class="price-row">
+            <div class="price">R$ <small>18,98</small></div>
+            <button class="btn-add" data-nome="Tinta rosa claro — cód. 5678256" data-preco="18.98">Adicionar</button>
+          </div>
+        </div>
+      </article>
+
+      <article class="card" tabindex="0" data-nome="Produto 2" data-preco="40.00">
+        <img class="thumb" src="img/2025-10-20.png" alt="Produto 2 imagem ilustrativa" />
+        <div class="conteudo">
+          <h3 class="titulo">Produto 2</h3>
+          <p class="descricao">Perfeito para quem procura qualidade e preço justo.</p>
+          <div class="price-row">
+            <div class="price">R$ <small>40,00</small></div>
+            <button class="btn-add" data-nome="Produto 2" data-preco="40.00">Adicionar</button>
+          </div>
+        </div>
+      </article>
+
+      <!-- Mais cards... -->
+
+    </section>
+
+    <section class="carrinho" id="carrinhoSec" aria-label="Resumo do carrinho" aria-live="polite">
+      <h2 style="margin:0 0 8px 0">🛒 Seu Carrinho</h2>
+      <ul class="lista-carrinho" id="listaCarrinho"></ul>
+      <div class="total" id="total">Total: R$ 0,00</div>
+      <a class="btn-whatsapp" href="#" id="whatsappLink">Agendar Pedido via WhatsApp</a>
+    </section>
+  </main>
+
+  <footer>
+    <div class="col">
+      <strong>Minha Loja Verde</strong>
+      <p style="margin:6px 0 0">Produtos sustentáveis — contato e atendimento via WhatsApp.</p>
+      <small>Telefone: +55 81 99405-7324</small>
+    </div>
+    <div class="col">
+      <strong>Links</strong>
+      <p style="margin:6px 0 0"><a href="#produtos" style="color:inherit; text-decoration:underline">Produtos</a> • <a href="index2.html" style="color:inherit; text-decoration:underline">Promoções</a></p>
+      <small>© <span id="anoAtual"></span> Minha Loja Verde — Todos os direitos reservados</small>
+    </div>
+  </footer>
+
+  <script>
+    /* ======= UTILITÁRIOS ======= */
+    // formato de moeda brasileiro
+    const formatBR = val => Number(val).toLocaleString('pt-BR', {minimumFractionDigits:2, maximumFractionDigits:2});
+
+    // debounce simples
+    function debounce(fn, ms=250){ let t; return (...args)=>{ clearTimeout(t); t=setTimeout(()=>fn(...args), ms); } }
+
+    /* ======= CARRINHO (estado + persistência) ======= */
+    let carrinho = [];
+    const STORAGE_KEY = 'carrinho_minha_loja_v2';
+
+    function salvar(){ try{ localStorage.setItem(STORAGE_KEY, JSON.stringify(carrinho)); }catch(e){} }
+    function carregar(){ try{ const s = JSON.parse(localStorage.getItem(STORAGE_KEY))||[]; if(Array.isArray(s)) carrinho = s;}catch(e){} }
+
+    // atualiza contador no botão fixo
+    function atualizarContador(){ document.getElementById('cartCount').textContent = carrinho.length; }
+
+    // atualiza UI do carrinho
+    function atualizarCarrinho(){ const lista = document.getElementById('listaCarrinho'); const totalEl = document.getElementById('total'); lista.innerHTML=''; let total=0; carrinho.forEach((item, idx)=>{ total += Number(item.preco); const li = document.createElement('li'); li.innerHTML = `
+      <span>${escapeHtml(item.nome)}</span>
+      <div style=\"display:flex; gap:8px; align-items:center\"> <strong>R$ ${formatBR(item.preco)}</strong> <button class=\"btn-remover\" data-idx=\"${idx}\">Remover</button> </div>
+    `; lista.appendChild(li); }); totalEl.textContent = 'Total: R$ ' + formatBR(total); atualizarContador(); salvar(); updateWhatsappLink(); }
+
+    // escape para evitar injeção ao inserir texto
+    function escapeHtml(s){ return String(s).replace(/[&<>\"]/g, c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])); }
+
+    // adicionar item
+    function adicionarCarrinho(nome, preco){ carrinho.push({nome, preco: Number(preco)}); atualizarCarrinho(); showToast('Adicionado: '+nome); }
+
+    // remover por índice
+    function removerItem(index){ carrinho.splice(index,1); atualizarCarrinho(); }
+
+    // atualizar link do WhatsApp com mensagem formatada
+    function updateWhatsappLink(){ const btn = document.getElementById('whatsappLink'); if(carrinho.length===0){ btn.href='#'; btn.onclick = (e)=>{ e.preventDefault(); alert('Seu carrinho está vazio!'); }; return; }
+      let mensagem = '🛒 *Meu Pedido:*%0A'; carrinho.forEach(it=>{ mensagem += `%E2%80%A2 ${encodeURIComponent(it.nome)} - R$ ${formatBR(it.preco)}%0A`; }); const total = carrinho.reduce((s,it)=>s+Number(it.preco),0); mensagem += `%0A💰 *Total:* R$ ${formatBR(total)}`; mensagem += `%0A%0A📅 Desejo agendar meu pedido.`; const telefone='5581994057324'; btn.href = `https://wa.me/${telefone}?text=${mensagem}`; btn.target='_blank'; btn.rel='noopener'; }
+
+    // toast visual
+    function showToast(text, ms=1800){ const t = document.getElementById('toast'); t.textContent = text; t.classList.add('show'); setTimeout(()=>t.classList.remove('show'), ms); }
+
+    // inicialização: carrega do storage e atualiza UI
+    carregar(); atualizarCarrinho();
+
+    /* ======= EVENTOS: adicionar e remover ======= */
+    document.addEventListener('click', (e)=>{
+      const add = e.target.closest('.btn-add'); if(add){ const nome = add.dataset.nome || add.getAttribute('data-nome'); const preco = add.dataset.preco || add.getAttribute('data-preco'); adicionarCarrinho(nome, preco); return; }
+      const rem = e.target.closest('.btn-remover'); if(rem){ const idx = Number(rem.dataset.idx); removerItem(idx); return; }
+    });
+
+    // botão do carrinho fixa rola até a seção do carrinho
+    document.getElementById('btnCartFixo').addEventListener('click', ()=>{
+      const sec = document.getElementById('carrinhoSec'); sec.scrollIntoView({behavior:'smooth', block:'center'});
+      sec.style.boxShadow='0 0 0 3px rgba(255,212,0,0.12)'; setTimeout(()=>sec.style.boxShadow='',1200);
+    });
+
+    /* ======= BUSCA (com debounce) ======= */
+    function filtrarProdutos(){ const termo = document.getElementById('searchInput').value.toLowerCase().trim(); const cards = document.querySelectorAll('.grid .card'); cards.forEach(card=>{ const nome = (card.dataset.nome||'').toLowerCase(); const desc = (card.querySelector('.descricao')||{textContent:''}).textContent.toLowerCase(); const show = termo==='' || (nome+' '+desc).includes(termo); card.style.display = show? 'flex' : 'none'; }); }
+    const searchInput = document.getElementById('searchInput'); searchInput.addEventListener('input', debounce(filtrarProdutos, 220)); document.getElementById('btnSearch').addEventListener('click', filtrarProdutos);
+
+    /* ======= ORDENAÇÃO POR PREÇO ======= */
+    let asc = true; document.getElementById('sortBtn').addEventListener('click', ()=>{
+      const grid = document.getElementById('produtos') || document.querySelector('.grid'); const cards = Array.from(grid.querySelectorAll('.card'));
+      cards.sort((a,b)=>{ return asc ? Number(a.dataset.preco)-Number(b.dataset.preco) : Number(b.dataset.preco)-Number(a.dataset.preco); });
+      asc = !asc; document.getElementById('sortBtn').textContent = 'Ordenar por preço ' + (asc? '↑':'↓'); cards.forEach(c=>grid.appendChild(c));
+    });
+
+    /* ======= Pequeninas melhorias de UX ======= */
+    // tecla Enter na busca realiza busca
+    searchInput.addEventListener('keydown',(e)=>{ if(e.key==='Enter'){ e.preventDefault(); filtrarProdutos(); } });
+
+    // ano no rodapé
+    document.getElementById('anoAtual').textContent = new Date().getFullYear();
+
+  </script>
+
+</body>
+</html>
